@@ -1,5 +1,6 @@
 from dotenv import load_dotenv
 from flask import Flask
+from flask_cors import CORS
 from app.models import db
 from app.config import config
 from app.routes import api_v1
@@ -30,4 +31,5 @@ def create_app():
     db.init_app(app)
     migrate.init_app(app=app, db=db)
     jwt.init_app(app)
+    CORS(app, resources={r"/api_v1/*": {"origins": "http://localhost:5173"}}, supports_credentials=True)
     return app

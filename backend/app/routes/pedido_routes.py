@@ -11,7 +11,7 @@ def create():
     return PedidoController.create(request.get_json())
 
 #CLIENTES VEN SU HISTORIAL PERSONAL
-@pedidos.route('/mis-pedidos/<int:id>', methods=['GET'])
+@pedidos.route('/mis-pedidos', methods=['GET'])
 @jwt_required()
 def get_mis_pedidos(id):
     usuario_id = get_jwt_identity()

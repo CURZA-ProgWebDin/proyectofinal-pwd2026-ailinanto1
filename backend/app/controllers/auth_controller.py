@@ -28,11 +28,11 @@ class AuthController:
 
         if error is None:
             try:
-                rol_cliente = db.session.execute(db.select(Rol).filter_by(nombre='admin')).scalar_one_or_none()
+                rol_cliente = db.session.execute(db.select(Rol).filter_by(nombre='cliente')).scalar_one_or_none()
                 if rol_cliente and nombre_usuario and dni and email and contrasenia and telefono is not None:
                     user = Usuario(
                         nombre_usuario=nombre_usuario,
-                        dni=dni,
+                        dni=int(dni),
                         email=email,
                         rol_id=rol_cliente.id, 
                         contrasenia=contrasenia, 
@@ -52,11 +52,8 @@ class AuthController:
         nombre_usuario: str | None = request.get('nombre_usuario')
         contrasenia: str | None = request.get('contrasenia')
         
-        error :str | None = None
-        if nombre_usuario is None:
-            error = 'El nombre de usuario es requerido'
-        if contrasenia is None:
-            error = 'La contraseña es requerida'
+        if not nombre_usuario or not contrasenia:
+            return jsonify({'message': 'Nombre de usuario y contraseña son requeridos'}), 400
             
         user = db.session.execute(db.select(Usuario).filter_by(nombre_usuario=nombre_usuario)).scalar_one_or_none()
         if user and user.validate_password(contrasenia):
@@ -69,7 +66,9 @@ class AuthController:
             return jsonify({
                 'access_token': access_token, 
                 'rol': rol_nombre, 
-                'nombre': user.nombre_usuario
+                'nombre': user.nombre_usuario,
+                'email': user.email,
+                'id': user.id
             }), 200
         return jsonify({'message': "Credenciales inválidas"}), 401
 

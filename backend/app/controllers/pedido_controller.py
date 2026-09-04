@@ -73,7 +73,6 @@ class PedidoController(Controller):
                 metodo_pago=metodo_pago,
                 total=0.0  
             )
-            
             db.session.add(nuevo_pedido)
             db.session.flush()
             total_calculado = 0
@@ -97,8 +96,8 @@ class PedidoController(Controller):
                     cantidad=cantidad
                 )
                 db.session.add(nuevo_detalle)
-                nuevo_pedido.total = total_calculado
-                db.session.commit()
+            nuevo_pedido.total = total_calculado
+            db.session.commit()
             return jsonify({
                 'message': "Pedido creado con éxito", 
                 'id_pedido': nuevo_pedido.id,

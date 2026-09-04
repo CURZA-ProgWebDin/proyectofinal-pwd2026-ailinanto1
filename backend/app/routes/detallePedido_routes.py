@@ -20,15 +20,3 @@ def show(id):
 @rol_access(['admin'])
 def create():
     return DetallePedidoController.create(request.get_json())
-
-@detallesPedido.route("/<int:id>", methods=['PUT'])
-@jwt_required()
-@rol_access(['admin'])
-def update(id):
-    return  DetallePedidoController.update(request=request.get_json(), id=id)
-
-@detallesPedido.route("/<int:id>", methods=['DELETE'])
-@jwt_required()
-@rol_access(['admin'])
-def destroy(id):
-    return DetallePedidoController.destroy( id)

@@ -72,7 +72,6 @@ class UsuarioController (Controller):
             return jsonify({'message': "Usuario ya registrado"}), 409
                  
     @staticmethod
-    @staticmethod
     def update(request, id) -> tuple[Response, int]:
         usuario = db.session.get(Usuario, id)
         if not usuario or usuario.activo != 'S':
